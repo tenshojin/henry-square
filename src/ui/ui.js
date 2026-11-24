@@ -1,4 +1,5 @@
 // 界面层（DOM）：开场、菜单、命运之骰、对局 HUD、规则、图鉴、结算
+import { openFeedback } from './feedback.js';
 import { i18n, VERSION, LANGS } from '../i18n.js';
 import { TOUCH } from '../render/device.js';
 import { DICE_BY_ID, SPECIAL_DICE, NORMAL_ID, dieName, dieHint } from '../data/dice.js';
@@ -13,6 +14,7 @@ const ICONS = {
   menu: '<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
   scroll: '<svg viewBox="0 0 24 24"><path d="M6 3h11a3 3 0 0 1 0 6h-1v9a3 3 0 0 1-3 3H6a3 3 0 0 1 0-6h1V6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8h4M10 12h4" stroke="currentColor" stroke-width="2"/></svg>',
   book: '<svg viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  feedback: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   more: '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.1" fill="currentColor"/><circle cx="12" cy="12" r="2.1" fill="currentColor"/><circle cx="19" cy="12" r="2.1" fill="currentColor"/></svg>',
   full: '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
   log: '<svg viewBox="0 0 24 24"><path d="M6 3h12v18H6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8h6M9 12h6M9 16h4" stroke="currentColor" stroke-width="2"/></svg>',
@@ -286,6 +288,9 @@ export class UI {
       if (this.hudState && !this.hud.classList.contains('hidden')) mk('log', t.log, () => this.showLog());
       else mk('trophy', t.records, () => this.showRecords());
       mk('lang', t.language, () => this.showLanguages());
+      mk('feedback', t.feedback, () =>
+        openFeedback({ app: 'henry-tavern', version: VERSION, lang: i18n.lang, page: this.hudState && !this.hud.classList.contains('hidden') ? 'table' : 'menu', accent: '#d9a441' }),
+      );
       mk('music', t.music, () => {
         this.audio.setMusic(!this.audio.musicOn);
         profile.music = this.audio.musicOn;

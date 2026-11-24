@@ -12,6 +12,7 @@ const ui = {
   boot: '扉を開けています……　初回は少し時間がかかります',
   skip: 'スキップ ›',
   language: '言語',
+  feedback: 'ご意見・ご報告',
   chooseDiff: '対戦相手を選ぶ',
   menuKicker: '灯火ひとつ · サイコロ六つ',
   fateKicker: '席に着く前に · サイコロを揃える',
